@@ -1,38 +1,49 @@
 # Chicago Zone
 
-Strumento semplice per capire **dove e quando** i distretti di Chicago risultano più tranquilli.
+App web semplice per capire **dove e quando** i distretti di Chicago risultano più tranquilli.
+
+**Demo online:** https://bruno-feraz.github.io/chicago-zone/
 
 ## Cosa fa
 
-1. Mostra subito la **mappa dei Police District**
-2. Permette di scegliere **fascia oraria** e **tipo di crimine**
-3. Colora le zone: verde = più tranquilla, rosso = più segnalazioni
+1. Mappa dei Police District
+2. Filtri: fascia oraria + tipo di crimine
+3. Colori: verde = più tranquilla, rosso = più segnalazioni
 
-## Avvio
+## Stack
 
-Dalla root della tesi:
+- **React + Vite + Leaflet** (sito statico)
+- Dati **pre-aggregati** in `web/public/data/` (niente backend)
+- Hosting: **GitHub Pages**
+
+## Sviluppo locale
 
 ```bash
-python main.py --phase prepare   # se manca il parquet
-cd "project X"
-pip install -r requirements.txt
-streamlit run app.py
+# 1) (opzionale) rigenera JSON da parquet
+python scripts/prepare_online_data.py
+python scripts/build_web_data.py
+
+# 2) avvia frontend
+cd web
+npm install
+npm run dev
 ```
 
-Apri `http://localhost:8501`
+Apri `http://localhost:5173/chicago-zone/`
 
-## Repository
+## Deploy
 
-**https://github.com/Bruno-Feraz/chicago-zone**
+Ogni push su `main` pubblica automaticamente via GitHub Actions.
 
-## Pubblicare online (Streamlit)
+Build manuale:
 
-Repo già su GitHub. Per l’app live: [share.streamlit.io](https://share.streamlit.io) → Create app → `Bruno-Feraz/chicago-zone` → `app.py`.
+```bash
+cd web && npm run build
+```
 
-Guida completa: **[DEPLOY.md](DEPLOY.md)**
+## Dati
 
-## Note
+- `web/public/data/stats.json` — conteggi per distretto × crimine × fascia (ultimi 3 anni)
+- `web/public/data/districts.geojson` — confini ufficiali Chicago Data Portal
 
-- I confini sono i Police District ufficiali del Chicago Data Portal.
-- Il confronto è **relativo** alla selezione (non un indice assoluto di sicurezza).
-- La previsione XGBoost è disponibile in fondo, in “Previsione avanzata”.
+Fonte: Chicago Police Department — Crimes 2001 to Present.

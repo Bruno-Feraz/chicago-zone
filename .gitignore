@@ -4,7 +4,5 @@ __pycache__/
 .venv/
 .streamlit/secrets.toml
 data/districts_from_crimes.geojson
-
-# Includi questi nel repo:
-# !data/crimes.parquet
-# !data/chicago_police_districts.geojson
+web/node_modules/
+web/dist/
