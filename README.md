@@ -21,9 +21,15 @@ streamlit run app.py
 
 Apri `http://localhost:8501`
 
-## Pubblicare online (GitHub + Streamlit)
+## Repository
 
-Vedi **[DEPLOY.md](DEPLOY.md)** per mettere l’app su GitHub e renderla sempre accessibile su `*.streamlit.app` (gratis).
+**https://github.com/Bruno-Feraz/chicago-zone**
+
+## Pubblicare online (Streamlit)
+
+Repo già su GitHub. Per l’app live: [share.streamlit.io](https://share.streamlit.io) → Create app → `Bruno-Feraz/chicago-zone` → `app.py`.
+
+Guida completa: **[DEPLOY.md](DEPLOY.md)**
 
 ## Note
 

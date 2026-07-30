@@ -1,5 +1,32 @@
 # Chicago Zone — pubblicazione online
 
+## Stato
+
+| Step | Stato |
+|------|--------|
+| Repository GitHub | ✅ https://github.com/Bruno-Feraz/chicago-zone |
+| App online Streamlit | ⏳ ultimo passo (2 minuti, serve login) |
+
+---
+
+## Deploy Streamlit (ultimo passo)
+
+1. Apri: **https://share.streamlit.io**
+2. Accedi con GitHub (account `Bruno-Feraz`)
+3. **Create app**
+4. Repository: `Bruno-Feraz/chicago-zone`
+5. Branch: `main`
+6. Main file path: `app.py`
+7. **Deploy**
+
+Oppure apri direttamente il form precompilato:
+
+https://share.streamlit.io/deploy?repository=https://github.com/Bruno-Feraz/chicago-zone&branch=main&mainModule=app.py
+
+Dopo il deploy l’URL sarà tipo: `https://chicago-zone.streamlit.app`
+
+---
+
 ## In breve
 
 | Cosa | Dove | Costo |
